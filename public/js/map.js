@@ -1,3 +1,4 @@
+console.log("MAPJS NEW VERSION LOADED");
 const sjsuMap = [37.33524427193851, -121.8812682537399];
 const sjsuMapBounds = L.latLngBounds(
     [37.331552965279315, -121.8862213505232],
@@ -11,8 +12,9 @@ tiles.addTo(map);
 
 async function startRound(){
     try{
-        const res = await fetch('/src/location.php');
+        const res = await fetch('../src/location.php');
         const data = await res.json();
+        console.log('Round started', data);
         document.getElementById('round').textContent = `Round: ${data.round}`;
         if (data.round === 1){
             document.getElementById('total').textContent = `Total: 0`;
@@ -60,7 +62,7 @@ document.getElementById('guess-button').addEventListener('click', async function
     document.getElementById('guess-button').disabled = true;
     document.getElementById('next-button').disabled = false;
     try{
-        const response = await fetch('/src/score.php', {
+        const response = await fetch('../src/score.php', {
             method: 'POST',
             body: new URLSearchParams({
                 latitude: guessLocation.lat,
