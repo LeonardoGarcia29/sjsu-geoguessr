@@ -1,4 +1,3 @@
-console.log("MAPJS NEW VERSION LOADED");
 const sjsuMap = [37.33524427193851, -121.8812682537399];
 const sjsuMapBounds = L.latLngBounds(
     [37.331552965279315, -121.8862213505232],
@@ -16,6 +15,7 @@ async function startRound(){
         const data = await res.json();
         console.log('Round started', data);
         document.getElementById('round').textContent = `Round: ${data.round}`;
+        loadStreetView(data.lat, data.lng);
         if (data.round === 1){
             document.getElementById('total').textContent = `Total: 0`;
             document.getElementById('next-button').textContent = "Next Round";
@@ -49,11 +49,15 @@ map.on('click', function(e){
 });
 
 const mapContainer = document.getElementById('map-container');
+const resizeButton = document.getElementById('resize-button');
 document.getElementById('resize-button').addEventListener('click', function(){
     mapContainer.classList.toggle('maximized');
+     resizeButton.textContent =
+        mapContainer.classList.contains('maximized')
+            ? 'Shrink'
+            : 'Expand';
     map.invalidateSize();
 })
-
 
 document.getElementById('guess-button').addEventListener('click', async function () {
     if (!marker) return;
@@ -97,4 +101,24 @@ document.getElementById('next-button').addEventListener('click', async function 
     document.getElementById('score').textContent=`Score: 0`;
     document.getElementById('distance').textContent=`Distance: 0ft`;
     await startRound();
+});
+
+function loadStreetView(lat, lng) {
+    new google.maps.StreetViewPanorama(
+        document.getElementById("streetview"),
+        {
+            position: { lat, lng },
+            pov: {
+                heading: 0,
+                pitch: 0
+            },
+            addressControl: false,
+            linksControl: true,
+            showRoadLabels: false
+        }
+    );
+}
+
+window.addEventListener('load', () => {
+    startRound();
 });

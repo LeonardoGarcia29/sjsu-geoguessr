@@ -14,6 +14,7 @@
         <div id="score">Score:0</div>
         <div id="distance">Distance: 0ft</div>
         <div id="round">Round: 1</div>
+        <div id="streetview"></div>
         <div class="map-container" id="map-container">
             <div class="map-buttons">
                 <button id="resize-button">Resize</button>
@@ -24,5 +25,8 @@
         </div>
     </main>   
     <script type="module" src="./js/map.js"></script>
+    <script async defer
+src="https://maps.googleapis.com/maps/api/js?key=KEY_HERE">
+</script>
 </body>
 </html>
