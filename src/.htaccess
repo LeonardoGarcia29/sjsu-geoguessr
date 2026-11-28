@@ -1,0 +1,2 @@
+# src/ holds includes and config only; never serve it directly.
+Require all denied
