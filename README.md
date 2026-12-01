@@ -1,87 +1,130 @@
 # SJSU Campus GeoGuessr
 
-SJSU Campus GeoGuessr is a GeoGuessr-style web application centered on the San José State University campus. Players identify campus locations using an interactive map and earn points based on the accuracy of their guesses.
+SJSU Campus GeoGuessr is a PHP web game that helps students and visitors learn the San Jose State University campus. Players explore a Street View location, place a pin on the campus map, and earn points based on how close their guess is. Accounts, games, scores, player statistics, and leaderboard results are stored in MySQL.
 
-The application is designed to help students become more familiar with campus buildings, landmarks, and services while providing an enjoyable and competitive experience through scores, statistics, and a leaderboard.
+## Intended audience
 
-## Intended Users
+- SJSU students, faculty, and staff
+- Alumni and visitors interested in learning the campus
 
-- San José State University students
-- SJSU faculty and staff
-- SJSU alumni
-- Visitors interested in learning about the campus
+## Features
 
-## Planned Features
+- Account registration, login, and logout
+- Five-round games with a 60-second timer for each round
+- Google Maps Street View and an interactive map for guesses
+- Distance-based scoring and round-by-round results
+- Player profiles, game history, statistics, and a leaderboard with time filters
+- Session protections, password hashing, CSRF checks, and prepared database queries
 
-- User registration and login
-- Interactive SJSU campus map
-- Random campus locations for each round
-- Map-based location guesses
-- Distance-based scoring
-- Multiple rounds per game
-- Countdown timer during gameplay
-- Results for each round and the overall game
-- Saved scores and player statistics
-- Leaderboard rankings
-- Profile information and game history
+## Requirements
 
-## Planned Pages
+- XAMPP for Windows, including Apache, MySQL, PHP, and phpMyAdmin
+- PHP PDO MySQL extension (included with standard XAMPP PHP installations)
+- A Google Maps API key with the Maps JavaScript API and Street View available for gameplay
+- Internet access for Google Maps and Bootstrap assets loaded from their online services
 
-### Login and Registration
+No Composer or npm installation is required.
 
-Allows users to log in to an existing account or create a new account using a username, email address, and password.
+## Install and run locally with XAMPP
 
-### Home
+1. Copy or extract this project into XAMPP's web directory. For example:
 
-Introduces the game and provides navigation to start a game, view the leaderboard, and open the user profile.
+   ```text
+   C:\xampp\htdocs\CS174\final_project
+   ```
 
-### Game
+2. Open the XAMPP Control Panel and start **Apache** and **MySQL**.
 
-Displays an image of an SJSU campus location and an interactive map where the player selects a guessed location. A countdown timer shows how much time remains in the round.
+3. Create the application database. Open `http://localhost/phpmyadmin/`, choose **New**, and create a database named `sjsu_geoguessr` with the `utf8mb4` character set/collation if available.
 
-### Results
+4. Select the new database in phpMyAdmin, choose **Import**, select `database/schema.sql`, and import it. This creates the tables and inserts the 25 campus locations. **The schema drops and recreates the application's tables. Do not import it again if you need to keep existing accounts or game data.**
 
-Displays the player’s score, the correct location, the submitted guess, and a summary of the results for each round.
+5. In the project folder, copy `src/config.example.php` to `src/config.php`. Edit the `db` section in `src/config.php` with your local MySQL settings. Assuming you created the database named `sjsu_geoguessr` in step 3 and are using the default XAMPP MySQL account, the section should look like this:
 
-### Profile
+   ```php
+   'db' => [
+       'host' => '127.0.0.1',
+       'port' => 3306,
+       'name' => 'sjsu_geoguessr',
+       'user' => 'root',
+       'pass' => '',
+   ],
+   ```
 
-Displays the player’s username, profile information, game statistics, scores, and account security options.
+   If you chose a different database name or changed your MySQL username or password, use those values instead.
 
-### Leaderboard
+6. Set `google_maps_key` in `src/config.php` to a Google Maps API key with the required APIs enabled. Without a key, other pages can load, but Street View gameplay and map results will not work.
 
-Displays users ranked by their highest scores, along with their usernames and placement.
+7. Open the application in a browser:
 
-## How the Game Works
+   ```text
+   http://localhost/CS174/final_project/
+   ```
 
-1. The user registers for an account or logs in.
-2. The user starts a new game.
-3. The application displays an image of a randomly selected SJSU campus location.
-4. The user selects the guessed location on the interactive map.
-5. The application calculates the distance between the guess and the correct location.
-6. The user receives points based on the accuracy of the guess.
-7. The game continues through multiple rounds.
-8. The final score and round-by-round results are displayed.
-9. The final score is saved to the database and can be used for player statistics and leaderboard rankings.
+   The project root redirects to `public/`; you can also open `http://localhost/CS174/final_project/public/` directly.
 
-## Technology Stack
+## Optional demo data
 
-- **Frontend:** HTML, CSS, JavaScript, and Bootstrap
-- **Backend:** PHP
-- **Database:** MySQL
-- **Map tools:** Leaflet.js with Google Maps API or OpenStreetMap
-- **Version control:** Git and GitHub
+You can skip this section and register your own account in the app. To add sample accounts and finished scores to the leaderboard, first make sure Apache and MySQL are running in XAMPP, and that you completed the database and configuration steps above. Then open **Command Prompt** or **PowerShell** and run:
 
-PHP will handle user accounts, game sessions, scoring, and database operations. JavaScript will provide map interaction and allow players to submit their guesses.
+```powershell
+cd C:\xampp\htdocs\CS174\final_project
+C:\xampp\php\php.exe database\seed_demo.php
+```
+
+The terminal will print the usernames it created (`demo`, `sammy_spartan`, `tower_hall`, and `king_library`) and confirm that they all use the password `Spartan2026`. After the script finishes, open [http://localhost/CS174/final_project/](http://localhost/CS174/final_project/) to use the app and sign in with one of those accounts. The script deletes and recreates these four sample users and their games each time it runs.
+
+## Main pages and workflow
+
+- **Home** (`public/index.php`): instructions, start/continue game, and top players
+- **Register / Log in** (`public/register.php`, `public/login.php`): create an account or sign in
+- **Game** (`public/game.php`): play timed rounds, place a map pin, and submit guesses
+- **Results** (`public/results.php`): review scores and guesses for a finished game
+- **Profile** (`public/profile.php`): view statistics and recent games
+- **Leaderboard** (`public/leaderboard.php`): compare best finished-game scores
+- **Log out** (`public/logout.php`): end the current session
+
+To play, register or log in, start a game, explore each Street View scene, click the map to place a guess, and submit it before the timer expires. Complete all five rounds to save a finished game for profile statistics and leaderboard rankings.
+
+## Testing and verification
+
+1. Confirm Apache and MySQL are running and the home page loads.
+2. Register a new account, log in, and log out.
+3. With a valid Google Maps key, play a full game and verify each round's score and final results.
+4. Check that the finished game appears in the profile history and leaderboard.
+5. Optionally seed demo data and verify sample scores appear on the leaderboard.
+
+## Data model
+
+The schema in `database/schema.sql` defines four tables: `users` stores accounts and password hashes; `locations` stores campus building coordinates; `games` stores each player's game and total score; and `rounds` stores each round's location, guess, distance, and score. Foreign keys connect users to games and games to rounds.
+
+## Configuration and security
+
+- `src/config.example.php` is the template for local configuration. Keep `src/config.php` and `src/config.local.php` private; they are excluded by `.gitignore`.
+- Keep database passwords and Google API keys out of source control and public documentation. Restrict the Google API key to the needed APIs and, where supported, to the local or deployment site.
+- The application stores password hashes, uses PDO prepared statements, and applies CSRF checks to state-changing forms and game API requests.
+- Set `debug` to `false` for deployment. Debug mode may display detailed errors.
+- For a public deployment, configure a dedicated database user with only the permissions the application needs. Do not use the XAMPP `root` account.
+
+## Dependencies and credits
+
+- PHP and MySQL are provided by XAMPP for local development.
+- Bootstrap 5.3.3 CSS and JavaScript are loaded from jsDelivr: [Bootstrap](https://getbootstrap.com/), [jsDelivr](https://www.jsdelivr.com/).
+- Google Maps JavaScript API provides the interactive map and Street View: [Google Maps Platform](https://developers.google.com/maps).
+- Campus building names and coordinates are seeded in `database/schema.sql`.
+
+## Known limitations
+
+- Gameplay requires a working Google Maps API key, enabled billing if required by the account, and internet access. Google Maps usage may incur charges under Google's current pricing and account terms.
+- The game covers a fixed set of 25 SJSU campus locations and currently uses five rounds per game.
+- The schema import is destructive to existing application tables; back up data before re-importing it.
+- This project does not include an automated test suite.
 
 ## Team
 
 **Team 8**
 
-- Aaron Chen - Interactive campus map
-- David Huynh - Game logic and scoring
-- Cong Si Van - Backend and database
-- Leonardo Garcia - Frontend, page design, and application integration
-
-## Project Status
-
-This project is currently in development.
+- Aaron Chen — Interactive campus map
+- David Huynh — Game logic and scoring
+- Cong Si Van — Backend and database
+- Leonardo Garcia — Frontend, page design, and application integration
