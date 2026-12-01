@@ -1,20 +1,134 @@
-.map-container{
-    position: fixed;
+/* Game page layout: Street View fills the screen, guess map floats bottom-right. */
+body.game-page {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.game-main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    position: relative;
+}
+
+.game-main > .flash {
+    position: absolute;
+    top: 3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+}
+
+#game-root {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.hud {
+    background: #1f2a37;
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.hud strong { color: var(--sjsu-gold); }
+
+.hud .timer-low strong {
+    color: #ff6b6b;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.4; }
+}
+
+.view-area {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+
+#streetview {
+    position: absolute;
+    inset: 0;
+    background: #2b3440;
+}
+
+.streetview-missing {
+    color: #e9ecef;
+    max-width: 420px;
+    margin: 15vh auto 0;
+    text-align: center;
+    padding: 1rem;
+}
+
+.result-banner {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1001;
+    background: rgba(0, 59, 113, 0.92);
+    color: #fff;
+    padding: 0.6rem 1.25rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Small and slightly see-through by default; grows while hovered,
+   when pinned with the button, or while showing a round result. */
+.map-container {
+    position: absolute;
     bottom: 20px;
     right: 20px;
-    width: 400px;
-    height: 300px;
+    width: 320px;
+    height: 250px;
     z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    opacity: 0.8;
+    transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
 }
-.map-container.maximized{
-    width: 800px;
-    height: 600px;
+
+.map-container.hover,
+.map-container.maximized,
+.map-container.show-result {
+    width: min(760px, calc(100% - 40px));
+    height: min(560px, calc(100% - 40px));
+    opacity: 1;
 }
-#map{
-    width: 100%;
-    height: 90%;
+
+.map-toolbar {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1001;
 }
-#streetview {
-    width: 100%;
-    height: 500px;
+
+#map {
+    flex: 1;
+    min-height: 0;
+}
+
+.map-actions {
+    padding: 8px;
+    background: #fff;
+}
+
+@media (max-width: 576px) {
+    .map-container,
+    .map-container.maximized {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        height: 45%;
+    }
 }

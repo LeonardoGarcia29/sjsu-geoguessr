@@ -1,0 +1,116 @@
+/* Site-wide styles (Bootstrap 5 is loaded first). SJSU colors: blue #0055A2, gold #E5A823. */
+:root {
+    --sjsu-blue: #0055a2;
+    --sjsu-blue-dark: #003b71;
+    --sjsu-gold: #e5a823;
+}
+
+body {
+    background: #f4f6f9;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1 0 auto; }
+
+.bg-sjsu { background-color: var(--sjsu-blue-dark); }
+.text-sjsu { color: var(--sjsu-blue); }
+.text-gold { color: var(--sjsu-gold); }
+
+.btn-sjsu {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--sjsu-blue);
+    --bs-btn-border-color: var(--sjsu-blue);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--sjsu-blue-dark);
+    --bs-btn-hover-border-color: var(--sjsu-blue-dark);
+    --bs-btn-active-bg: var(--sjsu-blue-dark);
+    --bs-btn-disabled-bg: #6c8fb3;
+    --bs-btn-disabled-border-color: #6c8fb3;
+    --bs-btn-disabled-color: #fff;
+}
+
+.btn-gold {
+    --bs-btn-color: #1d1d1d;
+    --bs-btn-bg: var(--sjsu-gold);
+    --bs-btn-border-color: var(--sjsu-gold);
+    --bs-btn-hover-color: #1d1d1d;
+    --bs-btn-hover-bg: #cf951a;
+    --bs-btn-hover-border-color: #cf951a;
+    --bs-btn-active-bg: #cf951a;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--sjsu-blue-dark), var(--sjsu-blue));
+}
+
+.hero > *:not(.hero-logo) {
+    position: relative; /* keep text and buttons above the logo */
+}
+
+.hero-logo {
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.9;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 991px) {
+    .hero-logo { width: 150px; height: 150px; right: 1.5rem; opacity: 0.25; }
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--sjsu-blue);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #6c757d;
+}
+
+.avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--sjsu-gold);
+    color: var(--sjsu-blue-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.avatar-sm {
+    width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+}
+
+.rank { font-weight: 700; }
+.rank-1 { color: #c99400; }
+.rank-2 { color: #8a8f96; }
+.rank-3 { color: #a0612b; }
+
+.results-map {
+    height: 420px;
+    width: 100%;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.legend-answer { background: #1fbf63; border: 2px solid #0f7b3e; }
+.legend-guess { background: #4a90e2; border: 2px solid #0055a2; }

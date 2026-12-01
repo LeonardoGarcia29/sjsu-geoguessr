@@ -1,0 +1,36 @@
+Deploy SJSU GeoGuessr: quick guide
+
+1. Upload (FileZilla)
+
+File → Site Manager → New site
+Host robertnicholson.info · Port 21 · User team8@robertnicholson.info · FTP password
+Transfer Settings → Passive → Connect
+Left: Upload 
+├── index.php 
+├── database
+├── public            
+└── src
+Right (server), delete if present: index.html 
+
+2. Create tables (MySQL Workbench, only once)
+
+Connect: Host robertnicholson.info · Port 3306 · User uehlhgkuwwgnu · Schema dbruxuxlp8lvgt · MySQL password
+Run SHOW TABLES;
+Tables already there → STOP, go to step 3.
+Empty → File → Open SQL Script → database/schema.sql → ⚡
+Check: SELECT COUNT(*) FROM locations; → should be 25.
+
+3. Create the test account
+
+Open https://robertnicholson.info/cs174/team8/public/register.php
+Register username demo, password Spartan2026, then play 1–2 games.
+
+4. Test
+
+https://robertnicholson.info/cs174/team8/public/ → home page loads
+
+Log in, play a full game, check the leaderboard
+
+https://robertnicholson.info/cs174/team8/src/config.php → 403 Forbidden
+
+⚠️ Never run schema.sql twice: it deletes all accounts. Use the /public/ link if /cs174/team8/ still shows the old default page (server cache).

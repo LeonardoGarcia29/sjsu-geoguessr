@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SJSU GeoGuessr logo">
+  <circle cx="32" cy="32" r="29" fill="#0055A2" stroke="#E5A823" stroke-width="4"/>
+  <ellipse cx="32" cy="51" rx="9" ry="2.5" fill="#003B71"/>
+  <path d="M32 11c-8.6 0-15.5 6.7-15.5 15C16.5 37.3 32 51 32 51s15.5-13.7 15.5-25C47.5 17.7 40.6 11 32 11z" fill="#E5A823"/>
+  <circle cx="32" cy="26" r="6.5" fill="#0055A2"/>
+</svg>
