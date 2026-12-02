@@ -2,6 +2,13 @@
 
 SJSU Campus GeoGuessr is a PHP web game that helps students and visitors learn the San Jose State University campus. Players explore a Street View location, place a pin on the campus map, and earn points based on how close their guess is. Accounts, games, scores, player statistics, and leaderboard results are stored in MySQL.
 
+## Live deployment and test account
+
+- **URL:** https://robertnicholson.info/cs174/team8
+- **Test account:** username `Demo`, password `Spartan2026`
+
+The test account already has finished games, so its profile statistics and game history can be reviewed right away. You can also register a new account from the Register page.
+
 ## Intended audience
 
 - SJSU students, faculty, and staff
